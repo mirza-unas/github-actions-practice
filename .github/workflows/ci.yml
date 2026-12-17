@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ------ Setup (from lesson 2) ------
+      - name: Checkout code
+        uses: actions/checkout@v7 # 🧳 bring the code in
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Checkpoint 1: Install
+      - name: Install dependencies
+        run: npm ci # exact versions from package-lock.json
+
+      # Checkpoint 2: Test
+      - name: Run Tests
+        run: npm run test:ci
+
+      # Checkpoint 3: Build
+      - name: Build the app
+        run: npm run build

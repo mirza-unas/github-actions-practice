@@ -1,7 +1,7 @@
 name: Lesson 2 - Checkout and Node # name shown in the Actions tab
 
 on:
-  push:
+  # push:
   workflow_dispatch:
 
 jobs:
