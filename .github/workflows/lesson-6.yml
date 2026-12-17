@@ -1,0 +1,58 @@
+name: Lesson 6 - Env, Variables and Secrets
+
+on:
+  push:
+    branches: [lesson-6]
+  workflow_dispatch:
+
+env:
+  GREETING: "Hello from the workflow"
+  COLOR: blue
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    env: # job level
+      COLOR: green # overrides "blue"
+
+    steps:
+      - name: 1. Built-in variables
+        run: |
+          echo "CI is $CI"
+          echo "Runner OS: $RUNNER_OS"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit: $GITHUB_SHA"
+          echo "Who triggered: $GITHUB_ACTOR"
+
+      - name: 2. Level - step level wins
+        env:
+          COLOR: red # step level
+        run: |
+          echo "$GREETING"
+          echo "Color in this step: $COLOR"
+
+      - name: 3. Next step - back to job level
+        run: echo "Color in this step $COLOR"
+
+      - name: 4. Create a variable for later steps
+        run: echo "BUILD_TIME=$(date +%H:%M:%S)" >> "GITHUB_ENV"
+
+      - name: 5. Use it
+        run: echo "Build started at $BUILD_TIME"
+
+      - name: 6. Repository variable (not secret)
+        run: echo "App name is ${{ vars.APP_NAME }}"
+
+      - name: 7. Secret, passed safety through env
+        env:
+          MY_API_KEY: ${{ secrets.MY_API_KEY}}
+        run: |
+          if [ -z "$MY_API_KEY" ]; then
+            echo "::error::MY_API_KEY is not set!"
+            exit 1
+          fi
+          echo "The key has ${#MY_API_KEY} characters"
+          echo "Trying to print it: $MY_API_KEY"
+
+      - name: 8. Is the secret available in another step?
+        run: echo "Secret here '$MY_API_KEY'"
