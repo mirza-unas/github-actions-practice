@@ -45,7 +45,7 @@ jobs:
 
       - name: 7. Secret, passed safety through env
         env:
-          MY_API_KEY: ${{ secret.MY_API_KEY}}
+          MY_API_KEY: ${{ secrets.MY_API_KEY}}
         run: |
           if [ -z "$MY_API_KEY" ]; then
             echo "::error::MY_API_KEY is not set!"
