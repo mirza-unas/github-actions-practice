@@ -1,0 +1,35 @@
+name: Lesson 2 - Checkout and Node # name shown in the Actions tab
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  setup: # job name
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Look BEFORE Checkout
+        run: ls -la # empty room
+
+      - name: Checkout code
+        uses: actions/checkout@v7 # bring your code in
+
+      - name: Look After Checkout
+        run: ls -la # your files are here
+
+      - name: Node version BEFORE setup
+        run: node --version # the room's random TV
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Node version AFTER setup
+        run: |
+          node --version   #v24
+          npm --version
+
+      - name: Install Dependencies
+        run: npm ci
