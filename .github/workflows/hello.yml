@@ -1,0 +1,19 @@
+name: Hello World # Name shown in the GitHub "Actions" tab
+
+on: # EVENT: when should this run?
+  push: # ...on every push to any branch
+  workflow_dispatch: # ... or when i click "Run workflow" by hand
+
+jobs:
+  say-hello: # JOB id (name)
+    runs-on: ubuntu-latest # Runner: a fresh linux machine from github
+
+    steps:
+      - name: Print a greeting # STEP 1: run a shell command
+        run: echo "Hello, CI!"
+      - name: Show some info # Step 2: several commands
+        run: |
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Pushed by: ${{ github.actor }}"
+          echo "Today is: $(date)"
+          ls -la
