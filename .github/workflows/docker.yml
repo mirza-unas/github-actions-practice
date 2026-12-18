@@ -13,13 +13,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Build the image
-        run: docker build -t practice-app:ci
+        run: docker build -t practice-app:ci .
 
       - name: Show the image size
         run: docker images practice-app:ci
 
       - name: Start a container
-        run: docker run -d -p 3000:3000 --name app practice-app
+        run: docker run -d -p 3000:3000 --name app practice-app:ci
 
       - name: Check the app answers
         run: |
