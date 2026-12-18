@@ -1,23 +1,25 @@
-# Use the official Node.js image as a base image
-FROM node:20-alpine
+# 1. Start from an image that already has Node 24
 
-# Set the working directory inside the container
+FROM node:24-alpine
+
+# 2. Work inside the /app folder
 WORKDIR /app
 
-# Copy package.json and package-lock.json files
-COPY package*.json ./
+# 3. Copy the package files first
+COPY package.json package-lock.json ./
 
-# Install dependencies
-RUN npm install
+# 4. Install the exact packages from lock files
 
-# Copy the rest of the application code
-COPY . .
+RUN npm ci
 
-# Build the Next.js application
+# 5. Copy rest of your code
+COPY . . 
+
+# 6. Build the next.js app
 RUN npm run build
 
-# Expose the port the app runs on
+# 7. App listen on port 3000
 EXPOSE 3000
 
-# Command to start the application
+# 8. When a container starts, start the app
 CMD ["npm", "start"]
