@@ -1,5 +1,22 @@
+# Made inside the image, never copy from the laptop
 node_modules
-npm-debug.log
+.next
+out
+coverage
+
+# Git, GitHub and editor files (the app doesn't need them)
+.git
+.github
+.vscode
+
+# Secrets and local settings, never put these in an image!
+.env*
+.vercel
+
+# Docs and logs
+README.md
+npm-debug.log*
+
+# Docker's own files
 Dockerfile
-docker-compose.yml
 .dockerignore
