@@ -1,0 +1,30 @@
+name: Docker
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Build the image
+        run: docker build -t practice-app:ci
+
+      - name: Show the image size
+        run: docker images practice-app:ci
+
+      - name: Start a container
+        run: docker run -d -p 3000:3000 --name app practice-app
+
+      - name: Check the app answers
+        run: |
+          curl -s --fail --retry 10 --retry-delay 2 --retry-connrefused http://localhost:3000 | grep "App Router"
+
+      - name: Show container logs (only if something failed)
+        if: failure()
+        run: docker logs app
